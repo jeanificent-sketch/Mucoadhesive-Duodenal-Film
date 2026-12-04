@@ -47,7 +47,7 @@ I(t) = D_total · (α/t_peak)^(α+1) · t^α · exp(−α·t/t_peak) / Γ(α+1) 
 
 - Mode at t = t_peak (shape parameter α+1, scale t_peak/α).
 - Integrates exactly to D_total over [0, ∞).
-- Implemented in log-space via `scipy.special.gammaln` to prevent overflow.
+- Implemented in log-space via `scipy.special.gammaln` to prevent overflow (SciPy: Virtanen et al., 2020; NumPy: Harris et al., 2020).
 
 ---
 
@@ -58,7 +58,7 @@ h(t)   = h0 · exp(−k_erosion · t)       [µm]   (film thickness)
 phi(t) = phi0 · exp(−k_detach · t)      [–]    (coverage fraction, clamped to [0,1])
 ```
 
-Erosion and detachment are modeled as independent first-order processes.
+Erosion and detachment are modeled as independent first-order processes. The only analogy for erosion in the literature reviewed is the polydopamine coating of Li et al. (2020), whose signal in pigs fell 28% by 6 h and reached baseline by 24 h; it is a different material.
 
 ---
 
@@ -82,14 +82,15 @@ k_abs_seg(t) = (A_seg / V_lumen) · [(1 − phi(t)) · P_muc + phi(t) · P_cov(t
 ## Assumptions Table
 
 Every value below is a **placeholder** until filled from a verified reference.
-Open each cited source before quoting it in a paper.
+Open each cited source before quoting it. Full references are listed at the end (APA 7th edition).
+The structure of the model (first-order compartments, resistances in series, gamma-shaped meal) is a standard modeling choice, not taken from a single paper; assumptions are labeled explicitly following the practice recommended by Eddy et al. (2012).
 
 **⚠ Area-basis warning:** `A_seg · P_muc` is the permeability-area product that
 drives segment absorption. `A_seg` and `P_muc` must reference the **same area
 basis**. If `A_seg` is the macroscopic (film-covered) area and `P_muc` is taken
 from data that already fold in villous and microvillous amplification (~60–120×),
 the product is overestimated by up to ~80×
-(Helander & Fändriks 2014, doi:[10.3109/00365521.2014.898326](https://doi.org/10.3109/00365521.2014.898326)).
+(Helander & Fändriks, 2014).
 Document the chosen basis explicitly in any publication.
 
 | Symbol | Description | Unit | Placeholder | REF / note |
@@ -101,25 +102,25 @@ Document the chosen basis explicitly in any publication.
 | phi0 | Initial coverage fraction | – | 0.8 | ⚠ No published value — sensitivity analysis |
 | k_erosion | Film erosion rate | s⁻¹ | 1×10⁻⁵ | ⚠ No published value — sensitivity analysis required |
 | k_detach | Film detachment rate | s⁻¹ | 1×10⁻⁵ | ⚠ No published value — sensitivity analysis required |
-| D_eff | Effective diffusivity in film | m²/s | 1×10⁻¹³ | ⚠ No published value; analogue: doi:10.3390/nu13124405 |
+| D_eff | Effective diffusivity in film | m²/s | 1×10⁻¹³ | ⚠ No published value; analogue: Chen et al. (2021) |
 | K_part | Film/lumen partition coefficient | – | 1.0 | ⬜ citation needed |
 | P_muc | Mucosal apparent permeability | m/s | 1×10⁻⁶ | ⚠ No human duodenal value — sensitivity analysis required; see area-basis warning |
-| A_seg | Macroscopic area of covered segment | m² | 3×10⁻³ | StatPearls NBK482390; Helander & Fändriks 2014 doi:10.3109/00365521.2014.898326 |
+| A_seg | Macroscopic area of covered segment | m² | 3×10⁻³ | Order of magnitude from Helander & Fändriks (2014); the 5 cm segment length and the StatPearls source (NBK482390) have not been verified |
 | V_lumen | Luminal fluid volume in contact with segment | m³ | 2.5×10⁻⁶ | ⚠ No published value — exploratory; treat as swept parameter |
-| k_transit | Lumen→downstream transit rate | s⁻¹ | 3.8×10⁻³ | Derived from Davis et al. (1986) doi:10.1136/gut.27.8.886 (~3 h small-intestinal transit) × ~1.7 % of length; swept |
+| k_transit | Lumen→downstream transit rate | s⁻¹ | 3.8×10⁻³ | Derived from Davis et al. (1986) (~3 h small-intestinal transit, treated as a half-time) × ~1.7 % of length (Helander & Fändriks, 2014); swept. If 3 h is a mean transit time instead, the value would be about 1.4 times larger |
 | k_abs_down | Downstream absorption rate | s⁻¹ | 3×10⁻⁴ | ⚠ No published lumped value — sensitivity analysis required |
-| k_down_transit | Downstream→exit transit rate | s⁻¹ | 6.5×10⁻⁵ | Derived from Davis et al. (1986) transit estimate |
+| k_down_transit | Downstream→exit transit rate | s⁻¹ | 6.5×10⁻⁵ | Derived from the Davis et al. (1986) transit estimate; swept |
 
 ---
 
-## Prior work (cite in your paper)
+## Prior work
 
 | Work | Description | Reference |
 |------|-------------|-----------|
-| EndoBarrier | 60 cm impermeable sleeve anchored in duodenal bulb; GLP-1 and bypass effects | Ruban et al. (2018) doi:[10.1155/2018/7823182](https://doi.org/10.1155/2018/7823182); Igi et al. (2024) doi:[10.5946/ce.2023.217](https://doi.org/10.5946/ce.2023.217) |
-| Thiolated chitosan | Mucoadhesive barrier that reduces nutrient absorption | Chen et al. (2021) doi:[10.3390/nu13124405](https://doi.org/10.3390/nu13124405) |
-| Synthetic GI coating (polydopamine) | Orally delivered coating; in pigs the signal returned to baseline by 24 h | Li et al. (2020) doi:[10.1126/scitranslmed.abc0441](https://doi.org/10.1126/scitranslmed.abc0441) |
-| AF-LuCI / sucralfate-type | Glucose-barrier coating patents; <60 % glucose permeation in Franz cell | USPTO 10973846 |
+| EndoBarrier | 60 cm impermeable sleeve anchored in duodenal bulb; GLP-1 and bypass effects | Ruban et al. (2018); Igi et al. (2024) |
+| Thiolated chitosan | Mucoadhesive barrier that reduces nutrient absorption | Chen et al. (2021) |
+| Synthetic GI coating (polydopamine) | Orally delivered coating; in pigs the signal returned to baseline by 24 h | Li et al. (2020) |
+| AF-LuCI / sucralfate-type | Glucose-barrier coating patents; <60 % glucose permeation in Franz cell | USPTO 10973846 (patent; not peer-reviewed, so not cited as primary evidence) |
 
 ---
 
@@ -203,3 +204,29 @@ pytest tests/ -v
 ```
 
 Requires: `numpy`, `scipy`, `pytest`, `hypothesis`.
+
+The ODE system is integrated with the LSODA solver (Petzold, 1983) as implemented in SciPy (Virtanen et al., 2020).
+
+---
+
+## References
+
+Chen, T.-C., Ho, Y.-Y., Tang, R.-C., Ke, Y.-C., Lin, J.-N., Yang, I.-H., & Lin, F.-H. (2021). Thiolated chitosan as an intestinal absorption carrier with hesperidin encapsulation for obesity treatment. *Nutrients*, *13*(12), Article 4405. https://doi.org/10.3390/nu13124405
+
+Davis, S. S., Hardy, J. G., & Fara, J. W. (1986). Transit of pharmaceutical dosage forms through the small intestine. *Gut*, *27*(8), 886–892. https://doi.org/10.1136/gut.27.8.886
+
+Eddy, D. M., Hollingworth, W., Caro, J. J., Tsevat, J., McDonald, K. M., & Wong, J. B. (2012). Model transparency and validation: A report of the ISPOR-SMDM Modeling Good Research Practices Task Force–7. *Medical Decision Making*, *32*(5), 733–743. https://doi.org/10.1177/0272989X12454579
+
+Harris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau, D., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., van Kerkwijk, M. H., Brett, M., Haldane, A., del Río, J. F., Wiebe, M., Peterson, P., … Oliphant, T. E. (2020). Array programming with NumPy. *Nature*, *585*(7825), 357–362. https://doi.org/10.1038/s41586-020-2649-2
+
+Helander, H. F., & Fändriks, L. (2014). Surface area of the digestive tract – revisited. *Scandinavian Journal of Gastroenterology*, *49*(6), 681–689. https://doi.org/10.3109/00365521.2014.898326
+
+Igi, W. F., de Oliveira, V. L., Matar, A., & de Moura, D. T. H. (2024). Role of endoscopic duodenojejunal bypass liner in obesity management and glycemic control. *Clinical Endoscopy*, *57*(3), 309–316. https://doi.org/10.5946/ce.2023.217
+
+Li, J., Wang, T., Kirtane, A. R., Shi, Y., Jones, A., Moussa, Z., Lopes, A., Collins, J., Tamang, S. M., Hess, K., Shakur, R., Karandikar, P., Lee, J. S., Huang, H.-W., Hayward, A., & Traverso, G. (2020). Gastrointestinal synthetic epithelial linings. *Science Translational Medicine*, *12*(558), Article eabc0441. https://doi.org/10.1126/scitranslmed.abc0441
+
+Petzold, L. (1983). Automatic selection of methods for solving stiff and nonstiff systems of ordinary differential equations. *SIAM Journal on Scientific and Statistical Computing*, *4*(1), 136–148. https://doi.org/10.1137/0904010
+
+Ruban, A., Ashrafian, H., & Teare, J. P. (2018). The EndoBarrier: Duodenal-jejunal bypass liner for diabetes and weight loss. *Gastroenterology Research and Practice*, *2018*, Article 7823182. https://doi.org/10.1155/2018/7823182
+
+Virtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D., Burovski, E., Peterson, P., Weckesser, W., Bright, J., van der Walt, S. J., Brett, M., Wilson, J., Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R., Larson, E., … SciPy 1.0 Contributors. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. *Nature Methods*, *17*(3), 261–272. https://doi.org/10.1038/s41592-019-0686-2
