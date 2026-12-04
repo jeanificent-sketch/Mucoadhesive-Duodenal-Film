@@ -95,17 +95,17 @@ Document the chosen basis explicitly in any publication.
 
 | Symbol | Description | Unit | Placeholder | REF / note |
 |--------|-------------|------|-------------|------------|
-| D_total | Total glucose dose | mg | 75 000 | Cite your OGTT or meal design |
-| t_peak | Time of peak luminal input | s | 1 800 | Citation needed (gastric emptying of your meal) |
-| alpha | Gamma shape parameter | – | 2.0 | Fit to gastric-emptying curve |
+| D_total | Total glucose dose | mg | 75 000 | Convention: 75 g load, as in an oral glucose tolerance test |
+| t_peak | Time of peak luminal input | s | 1 800 | Placeholder; to be fitted to a gastric-emptying curve |
+| alpha | Gamma shape parameter | – | 2.0 | Placeholder; to be fitted to a gastric-emptying curve |
 | h0 | Initial film thickness | µm | 200 | ⚠ No published value used; choose from your film design |
 | phi0 | Initial coverage fraction | – | 0.8 | ⚠ No published value — sensitivity analysis |
 | k_erosion | Film erosion rate | s⁻¹ | 1×10⁻⁵ | ⚠ No published value — sensitivity analysis required |
 | k_detach | Film detachment rate | s⁻¹ | 1×10⁻⁵ | ⚠ No published value — sensitivity analysis required |
 | D_eff | Effective diffusivity in film | m²/s | 1×10⁻¹³ | ⚠ No published value; analogue: Chen et al. (2021) |
-| K_part | Film/lumen partition coefficient | – | 1.0 | ⬜ citation needed |
+| K_part | Film/lumen partition coefficient | – | 1.0 | ⚠ No published value — sensitivity analysis |
 | P_muc | Mucosal apparent permeability | m/s | 1×10⁻⁶ | ⚠ No human duodenal value — sensitivity analysis required; see area-basis warning |
-| A_seg | Macroscopic area of covered segment | m² | 3×10⁻³ | Order of magnitude from Helander & Fändriks (2014); the 5 cm segment length and the StatPearls source (NBK482390) have not been verified |
+| A_seg | Macroscopic area of covered segment | m² | 3×10⁻³ | Order of magnitude from Helander & Fändriks (2014); the 5 cm segment length is not verified against a source |
 | V_lumen | Luminal fluid volume in contact with segment | m³ | 2.5×10⁻⁶ | ⚠ No published value — exploratory; treat as swept parameter |
 | k_transit | Lumen→downstream transit rate | s⁻¹ | 3.8×10⁻³ | Derived from Davis et al. (1986) (~3 h small-intestinal transit, treated as a half-time) × ~1.7 % of length (Helander & Fändriks, 2014); swept. If 3 h is a mean transit time instead, the value would be about 1.4 times larger |
 | k_abs_down | Downstream absorption rate | s⁻¹ | 3×10⁻⁴ | ⚠ No published lumped value — sensitivity analysis required |
